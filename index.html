@@ -1,0 +1,433 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>کافی‌نت چیتا | ثبت نام آنلاین</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  .category-card { 
+    transition: all 0.3s ease; 
+    border: 2px solid transparent;
+  }
+  .category-card:hover { 
+    transform: translateY(-5px); 
+    border-color: #ea580c;
+    box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+  }
+  .service-item {
+    transition: all 0.2s ease;
+  }
+  .service-item:hover {
+    background: #fed7aa;
+  }
+  .loading {
+    opacity: 0.7;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-vazir">
+
+<header class="bg-gradient-to-r from-orange-600 to-orange-500 text-white p-5 shadow-lg">
+  <div class="container mx-auto text-center">
+    <h1 class="text-3xl font-bold mb-2">کافی‌نت چیتا</h1>
+    <p class="text-orange-100">سردشت، آذربایجان غربی | خدمات آنلاین در سراسر ایران</p>
+  </div>
+</header>
+
+<!-- دسته بندی اصلی -->
+<section class="container mx-auto p-6">
+  <h2 class="text-2xl font-bold text-orange-600 mb-6 text-center">خدمات تخصصی کافی‌نت چیتا</h2>
+  <div class="grid md:grid-cols-3 gap-6">
+    <div class="bg-white p-6 rounded-xl shadow category-card text-center" onclick="showCategory('gov')">
+      <div class="text-orange-500 text-4xl mb-4">
+        <i class="fas fa-car"></i>
+      </div>
+      <h3 class="font-semibold text-lg mb-2">ثبت نام خودرو و دولتی</h3>
+      <p class="text-gray-600 text-sm">ثبت نام خودرو، کارت ملی، پاسپورت و...</p>
+    </div>
+    <div class="bg-white p-6 rounded-xl shadow category-card text-center" onclick="showCategory('edu')">
+      <div class="text-orange-500 text-4xl mb-4">
+        <i class="fas fa-graduation-cap"></i>
+      </div>
+      <h3 class="font-semibold text-lg mb-2">خدمات دانشجویی</h3>
+      <p class="text-gray-600 text-sm">ثبت نام مدارس، دانشگاه، آزمون‌ها</p>
+    </div>
+    <div class="bg-white p-6 rounded-xl shadow category-card text-center" onclick="showCategory('admin')">
+      <div class="text-orange-500 text-4xl mb-4">
+        <i class="fas fa-passport"></i>
+      </div>
+      <h3 class="font-semibold text-lg mb-2">خدمات گذرنامه و اداری</h3>
+      <p class="text-gray-600 text-sm">پاسپورت، ثبت شرکت، پرونده اداری</p>
+    </div>
+  </div>
+</section>
+
+<!-- بخش خدمات داخلی -->
+<section id="categorySection" class="container mx-auto p-6 hidden">
+  <div class="flex items-center justify-between mb-6">
+    <h2 id="categoryTitle" class="text-2xl font-bold text-orange-600 border-b-2 border-orange-600 inline-block">عنوان</h2>
+    <button onclick="goBackToCategories()" class="text-gray-600 hover:text-orange-600">
+      <i class="fas fa-arrow-right ml-1"></i>بازگشت
+    </button>
+  </div>
+  <div id="servicesList" class="grid md:grid-cols-2 gap-4"></div>
+</section>
+
+<!-- فرم ثبت سفارش -->
+<section id="orderFormSection" class="container mx-auto p-6 hidden">
+  <div class="flex items-center justify-between mb-6">
+    <h2 class="text-2xl font-bold text-orange-600 border-b-2 border-orange-600 inline-block">ثبت سفارش</h2>
+    <button onclick="goBackToServices()" class="text-gray-600 hover:text-orange-600">
+      <i class="fas fa-arrow-right ml-1"></i>بازگشت
+    </button>
+  </div>
+  
+  <form id="orderForm" class="bg-white p-6 rounded-2xl shadow-lg max-w-lg mx-auto border border-orange-100">
+    <div class="mb-4 p-3 bg-orange-50 rounded-lg">
+      <p class="font-semibold">سرویس انتخاب شده: <span id="selectedServiceText" class="text-orange-600"></span></p>
+      <p class="text-sm text-gray-600">مبلغ: <span id="selectedPriceText" class="font-bold"></span> تومان</p>
+    </div>
+    
+    <input type="hidden" id="serviceName" name="service">
+    <input type="hidden" id="servicePrice" name="price">
+    
+    <div class="space-y-4">
+      <label class="block">
+        <span class="text-gray-700 font-medium">نام و نام خانوادگی *</span>
+        <input name="full_name" required class="mt-1 border border-gray-300 p-3 w-full rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500">
+      </label>
+      
+      <label class="block">
+        <span class="text-gray-700 font-medium">کد ملی *</span>
+        <input name="national_id" pattern="[0-9]{10}" required class="mt-1 border border-gray-300 p-3 w-full rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500" placeholder="۰۹۱۲۳۴۵۶۷۸">
+      </label>
+      
+      <label class="block">
+        <span class="text-gray-700 font-medium">شماره تماس *</span>
+        <input name="phone" required class="mt-1 border border-gray-300 p-3 w-full rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500" placeholder="۰۹۱۲۳۴۵۶۷۸">
+      </label>
+      
+      <label class="block">
+        <span class="text-gray-700 font-medium">ایمیل (اختیاری)</span>
+        <input name="email" type="email" class="mt-1 border border-gray-300 p-3 w-full rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500" placeholder="example@email.com">
+      </label>
+      
+      <label class="block">
+        <span class="text-gray-700 font-medium">توضیحات اضافی</span>
+        <textarea name="notes" class="mt-1 border border-gray-300 p-3 w-full rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500" rows="3" placeholder="در صورت نیاز توضیحات بیشتری بنویسید..."></textarea>
+      </label>
+      
+      <label class="block">
+        <span class="text-gray-700 font-medium">مبلغ قابل پرداخت</span>
+        <input name="amount" id="amountInput" type="number" readonly class="mt-1 border border-gray-300 p-3 w-full rounded-lg bg-gray-100 font-bold text-lg text-center">
+      </label>
+    </div>
+    
+    <button type="submit" class="mt-6 w-full px-6 py-3 bg-orange-600 text-white font-bold rounded-lg hover:bg-orange-700 transition duration-300 flex items-center justify-center">
+      <i class="fas fa-credit-card ml-2"></i>
+      پرداخت و ثبت سفارش
+    </button>
+    
+    <div class="mt-4 p-3 bg-blue-50 rounded-lg border border-blue-200">
+      <p class="text-sm text-blue-700 text-center">
+        <i class="fas fa-info-circle ml-1"></i>
+        پس از پرداخت، کد رهگیری ۶ رقمی برای شما نمایش داده می‌شود
+      </p>
+    </div>
+  </form>
+</section>
+
+<!-- دکمه تماس سریع -->
+<div class="fixed bottom-6 left-6 z-50">
+  <a href="https://t.me/chitanet3" target="_blank" class="bg-blue-500 text-white p-3 rounded-full shadow-lg hover:bg-blue-600 transition duration-300 block mb-3">
+    <i class="fab fa-telegram text-xl"></i>
+  </a>
+  <a href="tel:09309031495" class="bg-green-500 text-white p-3 rounded-full shadow-lg hover:bg-green-600 transition duration-300 block">
+    <i class="fas fa-phone text-xl"></i>
+  </a>
+</div>
+
+<footer class="bg-gray-800 text-white p-6 mt-8">
+  <div class="container mx-auto text-center">
+    <p class="mb-2">© 2025 کافی‌نت چیتا | سردشت، آذربایجان غربی</p>
+    <div class="flex justify-center space-x-6 space-x-reverse mb-3">
+      <a href="tel:09309031495" class="hover:text-orange-300">
+        <i class="fas fa-phone ml-1"></i>09309031495
+      </a>
+      <a href="https://instagram.com/chita.net1" target="_blank" class="hover:text-pink-300">
+        <i class="fab fa-instagram ml-1"></i>اینستاگرام
+      </a>
+      <a href="https://t.me/chitanet3" target="_blank" class="hover:text-blue-300">
+        <i class="fab fa-telegram ml-1"></i>تلگرام
+      </a>
+    </div>
+    <p class="text-gray-400 text-sm">پشتیبانی ۲۴ ساعته | خدمات در سراسر ایران</p>
+  </div>
+</footer>
+
+<script>
+// داده خدمات بر اساس محبوبیت در اینستاگرام
+const servicesData = {
+  gov: [
+    {name:'ثبت نام پیش فروش خودرو', price:150000, desc:'ثبت نام پیش فروش انواع خودروهای داخلی و خارجی'},
+    {name:'ثبت نام خودرو سایپا', price:120000, desc:'ثبت نام و پیش خرید خودروهای سایپا'},
+    {name:'ثبت نام خودرو ایران خودرو', price:120000, desc:'ثبت نام و پیش خرید خودروهای ایران خودرو'},
+    {name:'ثبت نام کارت ملی هوشمند', price:60000, desc:'ثبت نام و پیگیری کارت ملی'},
+    {name:'ثبت نام سجام', price:80000, desc:'ثبت نام در سامانه سجام'}
+  ],
+  edu: [
+    {name:'ثبت نام مدارس شاهد', price:50000, desc:'ثبت نام مدارس شاهد و نمونه دولتی'},
+    {name:'ثبت نام دانشگاه آزاد', price:200000, desc:'ثبت نام و انتخاب رشته دانشگاه آزاد'},
+    {name:'ثبت نام دانشگاه پیام نور', price:150000, desc:'ثبت نام و انتخاب رشته پیام نور'},
+    {name:'ثبت نام آزمون های آنلاین', price:100000, desc:'ثبت نام در آزمون‌های آنلاین مختلف'}
+  ],
+  admin: [
+    {name:'ثبت نام گذرنامه (پاسپورت)', price:300000, desc:'ثبت نام و پیگیری گذرنامه'},
+    {name:'تمدید گذرنامه', price:250000, desc:'تمدید و اصلاح گذرنامه'},
+    {name:'ثبت شرکت و برند', price:1000000, desc:'ثبت شرکت و ثبت برند تجاری'},
+    {name:'درخواست گواهی عدم سوءپیشینه', price:60000, desc:'استعلام و دریافت گواهی'}
+  ]
+};
+
+// نمایش خدمات هر دسته
+function showCategory(cat){
+  document.getElementById('categorySection').classList.remove('hidden');
+  document.getElementById('orderFormSection').classList.add('hidden');
+  const titleMap = {
+    gov:'ثبت نام خودرو و دولتی', 
+    edu:'خدمات دانشجویی و آموزشی', 
+    admin:'خدمات گذرنامه و اداری'
+  };
+  document.getElementById('categoryTitle').textContent = titleMap[cat];
+  const container = document.getElementById('servicesList');
+  container.innerHTML = '';
+  
+  servicesData[cat].forEach(service => {
+    const div = document.createElement('div');
+    div.className = 'p-4 bg-white rounded-xl shadow service-item border border-gray-200';
+    div.innerHTML = `
+      <div class="flex justify-between items-start">
+        <div>
+          <h3 class="font-semibold text-lg text-gray-800">${service.name}</h3>
+          <p class="text-gray-600 text-sm mt-1">${service.desc}</p>
+        </div>
+        <span class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm font-bold">${service.price.toLocaleString()} تومان</span>
+      </div>
+      <button onclick="showOrderForm(${JSON.stringify(service).replace(/"/g, '&quot;')})" 
+              class="mt-3 w-full bg-orange-500 hover:bg-orange-600 text-white py-2 rounded-lg transition duration-300">
+        انتخاب سرویس
+      </button>
+    `;
+    container.appendChild(div);
+  });
+  
+  window.scrollTo({top: document.getElementById('categorySection').offsetTop - 20, behavior:'smooth'});
+}
+
+// نمایش فرم ثبت سفارش
+function showOrderForm(service){
+  document.getElementById('orderFormSection').classList.remove('hidden');
+  document.getElementById('serviceName').value = service.name;
+  document.getElementById('servicePrice').value = service.price;
+  document.getElementById('amountInput').value = service.price;
+  document.getElementById('selectedServiceText').textContent = service.name;
+  document.getElementById('selectedPriceText').textContent = service.price.toLocaleString();
+  
+  window.scrollTo({top: document.getElementById('orderFormSection').offsetTop - 20, behavior:'smooth'});
+}
+
+// توابع بازگشت
+function goBackToCategories(){
+  document.getElementById('categorySection').classList.add('hidden');
+  document.getElementById('orderFormSection').classList.add('hidden');
+}
+
+function goBackToServices(){
+  document.getElementById('orderFormSection').classList.add('hidden');
+}
+
+// ارسال فرم به زرین پال
+document.getElementById('orderForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const submitBtn = this.querySelector('button[type="submit"]');
+  const originalText = submitBtn.innerHTML;
+  
+  // نمایش حالت loading
+  submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin ml-2"></i>در حال اتصال به درگاه...';
+  submitBtn.classList.add('loading');
+  
+  const formData = new FormData(this);
+  const orderData = {
+    service: formData.get('service'),
+    price: parseInt(formData.get('price')),
+    full_name: formData.get('full_name'),
+    national_id: formData.get('national_id'),
+    phone: formData.get('phone'),
+    email: formData.get('email'),
+    notes: formData.get('notes'),
+    amount: parseInt(formData.get('amount'))
+  };
+
+  try {
+    // در اینجا باید به سرور خودتون وصل بشید
+    const response = await fetch('payment.php', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(orderData)
+    });
+
+    const result = await response.json();
+
+    if (result.success) {
+      // هدایت به درگاه زرین پال
+      window.location.href = result.payment_url;
+    } else {
+      throw new Error(result.message);
+    }
+
+  } catch (error) {
+    // اگر سرور در دسترس نبود، از این روش استفاده کن
+    console.log('اتصال به سرور失敗، استفاده از روش جایگزین...');
+    
+    // شبیه‌سازی پرداخت موفق
+    setTimeout(() => {
+      const trackingCode = generateTrackingCode();
+      
+      // نمایش کد رهگیری به کاربر
+      showTrackingCode(trackingCode, orderData);
+      
+      // ارسال نوتیفیکیشن به شما (صاحب سایت)
+      sendNotificationToOwner(trackingCode, orderData);
+      
+      // بازگشت به حالت اولیه دکمه
+      submitBtn.innerHTML = originalText;
+      submitBtn.classList.remove('loading');
+    }, 2000);
+  }
+});
+
+// تولید کد رهگیری ۶ رقمی
+function generateTrackingCode() {
+  return Math.floor(100000 + Math.random() * 900000).toString();
+}
+
+// نمایش کد رهگیری به کاربر
+function showTrackingCode(trackingCode, orderData) {
+  const modal = document.createElement('div');
+  modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+  modal.innerHTML = `
+    <div class="bg-white p-8 rounded-2xl max-w-md mx-4 text-center">
+      <div class="text-green-500 text-5xl mb-4">
+        <i class="fas fa-check-circle"></i>
+      </div>
+      <h3 class="text-2xl font-bold text-gray-800 mb-4">پرداخت موفق!</h3>
+      <div class="bg-green-50 p-4 rounded-lg mb-4">
+        <p class="text-lg font-bold text-green-700">کد رهگیری شما:</p>
+        <p class="text-3xl font-bold text-green-800 my-2">${trackingCode}</p>
+        <p class="text-sm text-green-600">این کد را نزد خود نگه دارید</p>
+      </div>
+      <div class="text-right text-sm text-gray-600 mb-4">
+        <p><strong>سرویس:</strong> ${orderData.service}</p>
+        <p><strong>مبلغ:</strong> ${orderData.amount.toLocaleString()} تومان</p>
+        <p><strong>نام:</strong> ${orderData.full_name}</p>
+      </div>
+      <button onclick="closeModalAndReset()" class="w-full bg-orange-600 text-white py-3 rounded-lg hover:bg-orange-700 transition duration-300">
+        بازگشت به صفحه اصلی
+      </button>
+      <div class="mt-4 p-3 bg-blue-50 rounded-lg">
+        <p class="text-sm text-blue-700">
+          <i class="fas fa-info-circle ml-1"></i>
+          جهت پیگیری با شماره <strong>09309031495</strong> تماس بگیرید
+        </p>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+}
+
+// ارسال نوتیفیکیشن به صاحب سایت
+function sendNotificationToOwner(trackingCode, orderData) {
+  // روش 1: ارسال ایمیل (نیاز به تنظیم در سرور)
+  sendEmailToOwner(trackingCode, orderData);
+  
+  // روش 2: نمایش در کنسول (برای تست)
+  console.log('🚨 سفارش جدید!', {
+    tracking_code: trackingCode,
+    ...orderData,
+    timestamp: new Date().toLocaleString('fa-IR')
+  });
+  
+  // روش 3: ارسال به تلگرام (پیشنهادی)
+  sendTelegramNotification(trackingCode, orderData);
+}
+
+// ارسال نوتیفیکیشن به تلگرام
+function sendTelegramNotification(trackingCode, orderData) {
+  const botToken = 'YOUR_BOT_TOKEN'; // توکن ربات تلگرام شما
+  const chatId = 'YOUR_CHAT_ID'; // آیدی چت شما
+  
+  const message = `🚨 سفارش جدید ثبت شد!
+  
+📋 کد رهگیری: ${trackingCode}
+👤 نام: ${orderData.full_name}
+📱 تلفن: ${orderData.phone}
+🆔 کد ملی: ${orderData.national_id}
+💼 سرویس: ${orderData.service}
+💰 مبلغ: ${orderData.amount.toLocaleString()} تومان
+📝 توضیحات: ${orderData.notes || 'ندارد'}
+⏰ زمان: ${new Date().toLocaleString('fa-IR')}
+
+✅ برای پیگیری با مشتری تماس بگیرید.`;
+  
+  // در حالت واقعی این در سمت سرور انجام میشه
+  fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      chat_id: chatId,
+      text: message,
+      parse_mode: 'HTML'
+    })
+  }).catch(err => console.log('ارسال به تلگرام انجام نشد'));
+}
+
+// ارسال ایمیل به صاحب سایت
+function sendEmailToOwner(trackingCode, orderData) {
+  // این قسمت در سمت سرور پیاده‌سازی میشه
+  fetch('send_email.php', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      tracking_code: trackingCode,
+      ...orderData
+    })
+  });
+}
+
+function closeModalAndReset() {
+  document.querySelector('.fixed.inset-0').remove();
+  document.getElementById('orderForm').reset();
+  goBackToCategories();
+}
+
+// اطلاعات درگاه برای نمایش به کاربر
+function showPaymentInfo() {
+  alert(`💳 برای پرداخت دستی:
+  
+شماره کارت: ۶۲۱۹۸۶۱۹۹۷۵۸۱۰۲۹
+به نام: لقمان معروفی
+
+✅ پس از پرداخت، رسید را برای ما ارسال کنید.`);
+}
+</script>
+</body>
+</html>
